@@ -1,0 +1,130 @@
+Task 1: BFS
+  [PASS] A3 -> E3 = B3,C3,D3,E3 through the closed gate
+  [PASS] current endpoint adds zero moves
+  [PASS] wall C2 rejected
+  [PASS] out of bounds rejected
+Task 4: successful plan (B2, Wait, Wait, A2 / B4 / B3,C3,D3,E3)
+    Tick 1 | Engineer at B2 | moves to B2 | gate opens
+    Tick 1 | Scout at B4 | moves to B4 | cart frozen at E4
+    Tick 1 | Runner at B3 | moves to B3
+  Tick 1 | E=B2 S=B4 R=B3 cart=E4(frozen) | gate=open core=on floor | next E:Wait S:- R:C3 | Running
+    Tick 2 | Engineer at B2 | waits
+    Tick 2 | Runner at C3 | moves to C3
+  Tick 2 | E=B2 S=B4 R=C3 cart=E4(frozen) | gate=open core=on floor | next E:Wait S:- R:D3 | Running
+    Tick 3 | Engineer at B2 | waits
+    Tick 3 | Runner at D3 | moves to D3 | collects core
+  Tick 3 | E=B2 S=B4 R=D3 cart=E4(frozen) | gate=open core=carried | next E:A2 S:- R:E3 | Running
+    Tick 4 | Engineer at A2 | moves to A2 | gate closes
+    Tick 4 | Runner at E3 | moves to E3 | delivers core
+  Tick 4 | E=A2 S=B4 R=E3 cart=E4(frozen) | gate=closed core=carried | next E:- S:- R:- | Delivered
+  [PASS] delivered on tick 4
+Repair: remove both Engineer waits
+    Tick 1 | Engineer at B2 | moves to B2 | gate opens
+    Tick 1 | Scout at B4 | moves to B4 | cart frozen at E4
+    Tick 1 | Runner at B3 | moves to B3
+  Tick 1 | E=B2 S=B4 R=B3 cart=E4(frozen) | gate=open core=on floor | next E:A2 S:- R:C3 | Running
+    Tick 2 | Engineer at A2 | moves to A2 | gate closes
+    Tick 2 | Runner at B3 | C3 blocked by closed gate | Move retained
+  Tick 2 | E=A2 S=B4 R=B3 cart=E4(frozen) | gate=closed core=on floor | next E:- S:- R:C3 | Running
+    Tick 3 | Runner at B3 | C3 blocked by closed gate | Move retained
+  Tick 3 | E=A2 S=B4 R=B3 cart=E4(frozen) | gate=closed core=on floor | next E:- S:- R:C3 | Running
+    Tick 4 | Runner at B3 | C3 blocked by closed gate | Move retained
+  Tick 4 | E=A2 S=B4 R=B3 cart=E4(frozen) | gate=closed core=on floor | next E:- S:- R:C3 | Running
+    Tick 5 | Runner at B3 | C3 blocked by closed gate | Move retained
+  Tick 5 | E=A2 S=B4 R=B3 cart=E4(frozen) | gate=closed core=on floor | next E:- S:- R:C3 | Running
+    Tick 6 | Runner at B3 | C3 blocked by closed gate | Move retained
+  Tick 6 | E=A2 S=B4 R=B3 cart=E4(frozen) | gate=closed core=on floor | next E:- S:- R:C3 | Running
+    Tick 7 | Runner at B3 | C3 blocked by closed gate | Move retained
+  Tick 7 | E=A2 S=B4 R=B3 cart=E4(frozen) | gate=closed core=on floor | next E:- S:- R:C3 | Running
+    Tick 8 | Runner at B3 | C3 blocked by closed gate | Move retained
+  Tick 8 | E=A2 S=B4 R=B3 cart=E4(frozen) | gate=closed core=on floor | next E:- S:- R:C3 | Running
+    Tick 9 | Runner at B3 | C3 blocked by closed gate | Move retained
+  Tick 9 | E=A2 S=B4 R=B3 cart=E4(frozen) | gate=closed core=on floor | next E:- S:- R:C3 | Running
+    Tick 10 | Runner at B3 | C3 blocked by closed gate | Move retained
+  Tick 10 | E=A2 S=B4 R=B3 cart=E4(frozen) | gate=closed core=on floor | next E:- S:- R:C3 | Running
+    Tick 11 | Runner at B3 | C3 blocked by closed gate | Move retained
+  Tick 11 | E=A2 S=B4 R=B3 cart=E4(frozen) | gate=closed core=on floor | next E:- S:- R:C3 | Running
+    Tick 12 | Runner at B3 | C3 blocked by closed gate | Move retained
+    Tick 12 | Cart at E4 | time limit reached | Failed
+  Tick 12 | E=A2 S=B4 R=B3 cart=E4(frozen) | gate=closed core=on floor | next E:- S:- R:C3 | Failed
+  [PASS] first block tick 2, Runner queue front C3
+  [PASS] fails at tick 12
+Repair: one Engineer wait
+    Tick 1 | Engineer at B2 | moves to B2 | gate opens
+    Tick 1 | Scout at B4 | moves to B4 | cart frozen at E4
+    Tick 1 | Runner at B3 | moves to B3
+  Tick 1 | E=B2 S=B4 R=B3 cart=E4(frozen) | gate=open core=on floor | next E:Wait S:- R:C3 | Running
+    Tick 2 | Engineer at B2 | waits
+    Tick 2 | Runner at C3 | moves to C3
+  Tick 2 | E=B2 S=B4 R=C3 cart=E4(frozen) | gate=open core=on floor | next E:A2 S:- R:D3 | Running
+    Tick 3 | Engineer at A2 | moves to A2 | gate closes
+    Tick 3 | Runner at D3 | moves to D3 | collects core
+  Tick 3 | E=A2 S=B4 R=D3 cart=E4(frozen) | gate=closed core=carried | next E:- S:- R:E3 | Running
+    Tick 4 | Runner at E3 | moves to E3 | delivers core
+  Tick 4 | E=A2 S=B4 R=E3 cart=E4(frozen) | gate=closed core=carried | next E:- S:- R:- | Delivered
+  [PASS] one wait succeeds (minimum), tick 4
+Additional checks
+  [PASS] clear Scout plan: Runner wins on tick 5
+  [PASS] Scout delayed one tick: cart frozen on E3, mission fails
+  [PASS] waypoint C2 rejected, plan intact
+  [PASS] reset and repeat: identical events and outcome
+  [PASS] Reset restores tick 0 and clears history
+Task 5: maze
+    #######
+    #.#...#
+    #.###.#
+    #.....#
+    #####.#
+    #.....#
+    #######
+    rooms=9 passages=8 floor=17
+  [PASS] 9 rooms, 8 passages, 17 reachable floor tiles
+  [PASS] 500 seeds all verify
+Task 6: generation
+  seed=12345 accepted attempt=5 delivery tick=11
+    #######
+    #.#...#
+    #.#.#.#
+    #.#.#.#
+    #.###.#
+    #.....#
+    #######
+  [PASS] seed 12345 generates a winning board
+  [PASS] same seed -> identical layout
+  [PASS] winning replay re-runs to Delivered
+  forced rejection: Generation failed after 100 attempts (seed 12345). Fixed map still available.
+  [PASS] forced rejection exhausts 100 attempts and reports failure
+  seeds 1..1000: 1000 accepted, mean attempt 3.14, max attempt 93
+  [PASS] over 90% of seeds generate within 100 attempts
+Seed 12345: Generated seed 12345, accepted attempt 5
+  Attempt 1: all 0 placements rejected
+  Attempt 2: all 0 placements rejected
+  Attempt 3: all 0 placements rejected
+  Attempt 4: all 0 placements rejected
+  Attempt 5: accepted after 1 placement(s), delivery on tick 11
+    Tick 1 | Engineer at E2 | moves to E2 | gate opens
+    Tick 1 | Scout at D4 | moves to D4 | cart frozen at B2
+    Tick 1 | Runner at F3 | moves to F3
+  Tick 1 | E=E2 S=D4 R=F3 cart=B2(frozen) | gate=open core=on floor | next E:- S:- R:F4 | Running
+    Tick 2 | Runner at F4 | moves to F4
+  Tick 2 | E=E2 S=D4 R=F4 cart=B2(frozen) | gate=open core=on floor | next E:- S:- R:F5 | Running
+    Tick 3 | Runner at F5 | moves to F5
+  Tick 3 | E=E2 S=D4 R=F5 cart=B2(frozen) | gate=open core=on floor | next E:- S:- R:F6 | Running
+    Tick 4 | Runner at F6 | moves to F6
+  Tick 4 | E=E2 S=D4 R=F6 cart=B2(frozen) | gate=open core=on floor | next E:- S:- R:E6 | Running
+    Tick 5 | Runner at E6 | moves to E6
+  Tick 5 | E=E2 S=D4 R=E6 cart=B2(frozen) | gate=open core=on floor | next E:- S:- R:D6 | Running
+    Tick 6 | Runner at D6 | moves to D6 | collects core
+  Tick 6 | E=E2 S=D4 R=D6 cart=B2(frozen) | gate=open core=carried | next E:- S:- R:C6 | Running
+    Tick 7 | Runner at C6 | moves to C6
+  Tick 7 | E=E2 S=D4 R=C6 cart=B2(frozen) | gate=open core=carried | next E:- S:- R:B6 | Running
+    Tick 8 | Runner at B6 | moves to B6
+  Tick 8 | E=E2 S=D4 R=B6 cart=B2(frozen) | gate=open core=carried | next E:- S:- R:B5 | Running
+    Tick 9 | Runner at B5 | moves to B5
+  Tick 9 | E=E2 S=D4 R=B5 cart=B2(frozen) | gate=open core=carried | next E:- S:- R:B4 | Running
+    Tick 10 | Runner at B4 | moves to B4
+  Tick 10 | E=E2 S=D4 R=B4 cart=B2(frozen) | gate=open core=carried | next E:- S:- R:B3 | Running
+    Tick 11 | Runner at B3 | moves to B3 | delivers core
+  Tick 11 | E=E2 S=D4 R=B3 cart=B2(frozen) | gate=open core=carried | next E:- S:- R:- | Delivered
+
+ALL CHECKS PASSED (0 failures)
