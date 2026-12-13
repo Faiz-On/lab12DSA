@@ -34,7 +34,7 @@ include CMakeFiles/rules.ninja
 #############################################
 # Logical path to working directory; prefix for absolute paths.
 
-cmake_ninja_workdir = D$:/dsa$ practice/lab$ 12/CS250_Core_Relay_Starter/build/
+cmake_ninja_workdir = D$:/dsa$ practice/lab$ 12/lab12_Raylib_DSA/build/
 # =============================================================================
 # Object build statements for STATIC_LIBRARY target relay_support
 
@@ -44,11 +44,13 @@ cmake_ninja_workdir = D$:/dsa$ practice/lab$ 12/CS250_Core_Relay_Starter/build/
 
 build cmake_object_order_depends_target_relay_support: phony || .
 
-build CMakeFiles/relay_support.dir/src/relay_support.cpp.obj: CXX_COMPILER__relay_support_unscanned_ D$:/dsa$ practice/lab$ 12/CS250_Core_Relay_Starter/src/relay_support.cpp || cmake_object_order_depends_target_relay_support
+build CMakeFiles/relay_support.dir/src/relay_support.cpp.obj: CXX_COMPILER__relay_support_unscanned_ D$:/dsa$ practice/lab$ 12/lab12_Raylib_DSA/src/relay_support.cpp || cmake_object_order_depends_target_relay_support
   DEP_FILE = CMakeFiles\relay_support.dir\src\relay_support.cpp.obj.d
-  INCLUDES = -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/include"
+  INCLUDES = -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/include"
   OBJECT_DIR = CMakeFiles\relay_support.dir
   OBJECT_FILE_DIR = CMakeFiles\relay_support.dir\src
+  TARGET_COMPILE_PDB = CMakeFiles\relay_support.dir\relay_support.pdb
+  TARGET_PDB = librelay_support.pdb
 
 
 # =============================================================================
@@ -62,8 +64,145 @@ build librelay_support.a: CXX_STATIC_LIBRARY_LINKER__relay_support_ CMakeFiles/r
   OBJECT_DIR = CMakeFiles\relay_support.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
+  TARGET_COMPILE_PDB = CMakeFiles\relay_support.dir\relay_support.pdb
   TARGET_FILE = librelay_support.a
-  TARGET_PDB = relay_support.a.dbg
+  TARGET_PDB = librelay_support.pdb
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target relay_game
+
+
+#############################################
+# Order-only phony target for relay_game
+
+build cmake_object_order_depends_target_relay_game: phony || cmake_object_order_depends_target_relay_support
+
+build CMakeFiles/relay_game.dir/src/relay_game.cpp.obj: CXX_COMPILER__relay_game_unscanned_ D$:/dsa$ practice/lab$ 12/lab12_Raylib_DSA/src/relay_game.cpp || cmake_object_order_depends_target_relay_game
+  DEP_FILE = CMakeFiles\relay_game.dir\src\relay_game.cpp.obj.d
+  INCLUDES = -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/include"
+  OBJECT_DIR = CMakeFiles\relay_game.dir
+  OBJECT_FILE_DIR = CMakeFiles\relay_game.dir\src
+  TARGET_COMPILE_PDB = CMakeFiles\relay_game.dir\relay_game.pdb
+  TARGET_PDB = librelay_game.pdb
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target relay_game
+
+
+#############################################
+# Link the static library librelay_game.a
+
+build librelay_game.a: CXX_STATIC_LIBRARY_LINKER__relay_game_ CMakeFiles/relay_game.dir/src/relay_game.cpp.obj || librelay_support.a
+  OBJECT_DIR = CMakeFiles\relay_game.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_COMPILE_PDB = CMakeFiles\relay_game.dir\relay_game.pdb
+  TARGET_FILE = librelay_game.a
+  TARGET_PDB = librelay_game.pdb
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target relay_session
+
+
+#############################################
+# Order-only phony target for relay_session
+
+build cmake_object_order_depends_target_relay_session: phony || cmake_object_order_depends_target_relay_game cmake_object_order_depends_target_relay_support
+
+build CMakeFiles/relay_session.dir/src/game_session.cpp.obj: CXX_COMPILER__relay_session_unscanned_ D$:/dsa$ practice/lab$ 12/lab12_Raylib_DSA/src/game_session.cpp || cmake_object_order_depends_target_relay_session
+  DEP_FILE = CMakeFiles\relay_session.dir\src\game_session.cpp.obj.d
+  INCLUDES = -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/include"
+  OBJECT_DIR = CMakeFiles\relay_session.dir
+  OBJECT_FILE_DIR = CMakeFiles\relay_session.dir\src
+  TARGET_COMPILE_PDB = CMakeFiles\relay_session.dir\relay_session.pdb
+  TARGET_PDB = librelay_session.pdb
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target relay_session
+
+
+#############################################
+# Link the static library librelay_session.a
+
+build librelay_session.a: CXX_STATIC_LIBRARY_LINKER__relay_session_ CMakeFiles/relay_session.dir/src/game_session.cpp.obj || librelay_game.a librelay_support.a
+  OBJECT_DIR = CMakeFiles\relay_session.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_COMPILE_PDB = CMakeFiles\relay_session.dir\relay_session.pdb
+  TARGET_FILE = librelay_session.a
+  TARGET_PDB = librelay_session.pdb
+
+# =============================================================================
+# Object build statements for EXECUTABLE target core_relay_console
+
+
+#############################################
+# Order-only phony target for core_relay_console
+
+build cmake_object_order_depends_target_core_relay_console: phony || cmake_object_order_depends_target_relay_game cmake_object_order_depends_target_relay_support
+
+build CMakeFiles/core_relay_console.dir/tests/console_check.cpp.obj: CXX_COMPILER__core_relay_console_unscanned_ D$:/dsa$ practice/lab$ 12/lab12_Raylib_DSA/tests/console_check.cpp || cmake_object_order_depends_target_core_relay_console
+  DEP_FILE = CMakeFiles\core_relay_console.dir\tests\console_check.cpp.obj.d
+  INCLUDES = -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/include"
+  OBJECT_DIR = CMakeFiles\core_relay_console.dir
+  OBJECT_FILE_DIR = CMakeFiles\core_relay_console.dir\tests
+  TARGET_COMPILE_PDB = CMakeFiles\core_relay_console.dir\
+  TARGET_PDB = core_relay_console.pdb
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target core_relay_console
+
+
+#############################################
+# Link the executable core_relay_console.exe
+
+build core_relay_console.exe: CXX_EXECUTABLE_LINKER__core_relay_console_ CMakeFiles/core_relay_console.dir/tests/console_check.cpp.obj | librelay_game.a librelay_support.a || librelay_game.a librelay_support.a
+  LINK_LIBRARIES = librelay_game.a  librelay_support.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+  OBJECT_DIR = CMakeFiles\core_relay_console.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_COMPILE_PDB = CMakeFiles\core_relay_console.dir\
+  TARGET_FILE = core_relay_console.exe
+  TARGET_IMPLIB = libcore_relay_console.dll.a
+  TARGET_PDB = core_relay_console.pdb
+
+# =============================================================================
+# Object build statements for EXECUTABLE target core_relay_session_check
+
+
+#############################################
+# Order-only phony target for core_relay_session_check
+
+build cmake_object_order_depends_target_core_relay_session_check: phony || cmake_object_order_depends_target_relay_game cmake_object_order_depends_target_relay_session cmake_object_order_depends_target_relay_support
+
+build CMakeFiles/core_relay_session_check.dir/tests/session_check.cpp.obj: CXX_COMPILER__core_relay_session_check_unscanned_ D$:/dsa$ practice/lab$ 12/lab12_Raylib_DSA/tests/session_check.cpp || cmake_object_order_depends_target_core_relay_session_check
+  DEP_FILE = CMakeFiles\core_relay_session_check.dir\tests\session_check.cpp.obj.d
+  INCLUDES = -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/include"
+  OBJECT_DIR = CMakeFiles\core_relay_session_check.dir
+  OBJECT_FILE_DIR = CMakeFiles\core_relay_session_check.dir\tests
+  TARGET_COMPILE_PDB = CMakeFiles\core_relay_session_check.dir\
+  TARGET_PDB = core_relay_session_check.pdb
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target core_relay_session_check
+
+
+#############################################
+# Link the executable core_relay_session_check.exe
+
+build core_relay_session_check.exe: CXX_EXECUTABLE_LINKER__core_relay_session_check_ CMakeFiles/core_relay_session_check.dir/tests/session_check.cpp.obj | librelay_session.a librelay_game.a librelay_support.a || librelay_game.a librelay_session.a librelay_support.a
+  LINK_LIBRARIES = librelay_session.a  librelay_game.a  librelay_support.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+  OBJECT_DIR = CMakeFiles\core_relay_session_check.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_COMPILE_PDB = CMakeFiles\core_relay_session_check.dir\
+  TARGET_FILE = core_relay_session_check.exe
+  TARGET_IMPLIB = libcore_relay_session_check.dll.a
+  TARGET_PDB = core_relay_session_check.pdb
 
 # =============================================================================
 # Object build statements for EXECUTABLE target core_relay
@@ -72,14 +211,52 @@ build librelay_support.a: CXX_STATIC_LIBRARY_LINKER__relay_support_ CMakeFiles/r
 #############################################
 # Order-only phony target for core_relay
 
-build cmake_object_order_depends_target_core_relay: phony || cmake_object_order_depends_target_glfw cmake_object_order_depends_target_raylib cmake_object_order_depends_target_relay_support
+build cmake_object_order_depends_target_core_relay: phony || cmake_object_order_depends_target_glfw cmake_object_order_depends_target_raylib cmake_object_order_depends_target_relay_game cmake_object_order_depends_target_relay_session cmake_object_order_depends_target_relay_support
 
-build CMakeFiles/core_relay.dir/src/main.cpp.obj: CXX_COMPILER__core_relay_unscanned_ D$:/dsa$ practice/lab$ 12/CS250_Core_Relay_Starter/src/main.cpp || cmake_object_order_depends_target_core_relay
+build CMakeFiles/core_relay.dir/src/main.cpp.obj: CXX_COMPILER__core_relay_unscanned_ D$:/dsa$ practice/lab$ 12/lab12_Raylib_DSA/src/main.cpp || cmake_object_order_depends_target_core_relay
   DEFINES = -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP
   DEP_FILE = CMakeFiles\core_relay.dir\src\main.cpp.obj.d
-  INCLUDES = -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/include" -IC:/raylib/raylib/src
+  INCLUDES = -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/src" -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/include" -IC:/raylib/raylib/src
   OBJECT_DIR = CMakeFiles\core_relay.dir
   OBJECT_FILE_DIR = CMakeFiles\core_relay.dir\src
+  TARGET_COMPILE_PDB = CMakeFiles\core_relay.dir\
+  TARGET_PDB = core_relay.pdb
+
+build CMakeFiles/core_relay.dir/src/gui/widgets.cpp.obj: CXX_COMPILER__core_relay_unscanned_ D$:/dsa$ practice/lab$ 12/lab12_Raylib_DSA/src/gui/widgets.cpp || cmake_object_order_depends_target_core_relay
+  DEFINES = -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP
+  DEP_FILE = CMakeFiles\core_relay.dir\src\gui\widgets.cpp.obj.d
+  INCLUDES = -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/src" -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/include" -IC:/raylib/raylib/src
+  OBJECT_DIR = CMakeFiles\core_relay.dir
+  OBJECT_FILE_DIR = CMakeFiles\core_relay.dir\src\gui
+  TARGET_COMPILE_PDB = CMakeFiles\core_relay.dir\
+  TARGET_PDB = core_relay.pdb
+
+build CMakeFiles/core_relay.dir/src/gui/board_view.cpp.obj: CXX_COMPILER__core_relay_unscanned_ D$:/dsa$ practice/lab$ 12/lab12_Raylib_DSA/src/gui/board_view.cpp || cmake_object_order_depends_target_core_relay
+  DEFINES = -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP
+  DEP_FILE = CMakeFiles\core_relay.dir\src\gui\board_view.cpp.obj.d
+  INCLUDES = -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/src" -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/include" -IC:/raylib/raylib/src
+  OBJECT_DIR = CMakeFiles\core_relay.dir
+  OBJECT_FILE_DIR = CMakeFiles\core_relay.dir\src\gui
+  TARGET_COMPILE_PDB = CMakeFiles\core_relay.dir\
+  TARGET_PDB = core_relay.pdb
+
+build CMakeFiles/core_relay.dir/src/gui/panels.cpp.obj: CXX_COMPILER__core_relay_unscanned_ D$:/dsa$ practice/lab$ 12/lab12_Raylib_DSA/src/gui/panels.cpp || cmake_object_order_depends_target_core_relay
+  DEFINES = -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP
+  DEP_FILE = CMakeFiles\core_relay.dir\src\gui\panels.cpp.obj.d
+  INCLUDES = -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/src" -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/include" -IC:/raylib/raylib/src
+  OBJECT_DIR = CMakeFiles\core_relay.dir
+  OBJECT_FILE_DIR = CMakeFiles\core_relay.dir\src\gui
+  TARGET_COMPILE_PDB = CMakeFiles\core_relay.dir\
+  TARGET_PDB = core_relay.pdb
+
+build CMakeFiles/core_relay.dir/src/gui/input.cpp.obj: CXX_COMPILER__core_relay_unscanned_ D$:/dsa$ practice/lab$ 12/lab12_Raylib_DSA/src/gui/input.cpp || cmake_object_order_depends_target_core_relay
+  DEFINES = -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP
+  DEP_FILE = CMakeFiles\core_relay.dir\src\gui\input.cpp.obj.d
+  INCLUDES = -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/src" -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/include" -IC:/raylib/raylib/src
+  OBJECT_DIR = CMakeFiles\core_relay.dir
+  OBJECT_FILE_DIR = CMakeFiles\core_relay.dir\src\gui
+  TARGET_COMPILE_PDB = CMakeFiles\core_relay.dir\
+  TARGET_PDB = core_relay.pdb
 
 
 # =============================================================================
@@ -89,21 +266,22 @@ build CMakeFiles/core_relay.dir/src/main.cpp.obj: CXX_COMPILER__core_relay_unsca
 #############################################
 # Link the executable core_relay.exe
 
-build core_relay.exe: CXX_EXECUTABLE_LINKER__core_relay_ CMakeFiles/core_relay.dir/src/main.cpp.obj | librelay_support.a raylib/raylib/libraylib.a || librelay_support.a raylib/raylib/external/glfw/src/glfw raylib/raylib/libraylib.a
-  LINK_LIBRARIES = librelay_support.a  raylib/raylib/libraylib.a  -lopengl32  -lglu32  -lwinmm  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+build core_relay.exe: CXX_EXECUTABLE_LINKER__core_relay_ CMakeFiles/core_relay.dir/src/main.cpp.obj CMakeFiles/core_relay.dir/src/gui/widgets.cpp.obj CMakeFiles/core_relay.dir/src/gui/board_view.cpp.obj CMakeFiles/core_relay.dir/src/gui/panels.cpp.obj CMakeFiles/core_relay.dir/src/gui/input.cpp.obj | librelay_session.a raylib/raylib/libraylib.a librelay_game.a librelay_support.a || librelay_game.a librelay_session.a librelay_support.a raylib/raylib/external/glfw/src/glfw raylib/raylib/libraylib.a
+  LINK_LIBRARIES = librelay_session.a  raylib/raylib/libraylib.a  librelay_game.a  librelay_support.a  -lopengl32  -lglu32  -lwinmm  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\core_relay.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
+  TARGET_COMPILE_PDB = CMakeFiles\core_relay.dir\
   TARGET_FILE = core_relay.exe
   TARGET_IMPLIB = libcore_relay.dll.a
-  TARGET_PDB = core_relay.exe.dbg
+  TARGET_PDB = core_relay.pdb
 
 
 #############################################
 # Utility command for package
 
 build CMakeFiles/package.util: CUSTOM_COMMAND all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cpack.exe --config ./CPackConfig.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cpack.exe --config ./CPackConfig.cmake"
   DESC = Run CPack packaging tool...
   pool = console
   restat = 1
@@ -115,7 +293,7 @@ build package: phony CMakeFiles/package.util
 # Utility command for package_source
 
 build CMakeFiles/package_source.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cpack.exe --config ./CPackSourceConfig.cmake "D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/CPackSourceConfig.cmake""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cpack.exe --config ./CPackSourceConfig.cmake "D:/dsa practice/lab 12/lab12_Raylib_DSA/build/CPackSourceConfig.cmake""
   DESC = Run CPack packaging tool for source...
   pool = console
   restat = 1
@@ -124,10 +302,22 @@ build package_source: phony CMakeFiles/package_source.util
 
 
 #############################################
+# Utility command for test
+
+build CMakeFiles/test.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\ctest.exe --force-new-ctest-process "
+  DESC = Running tests...
+  pool = console
+  restat = 1
+
+build test: phony CMakeFiles/test.util
+
+
+#############################################
 # Utility command for edit_cache
 
 build CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cmake.exe -E echo "No interactive CMake dialog available.""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cmake.exe -E echo "No interactive CMake dialog available.""
   DESC = No interactive CMake dialog available...
   restat = 1
 
@@ -138,7 +328,7 @@ build edit_cache: phony CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cmake.exe --regenerate-during-build -S"D:\dsa practice\lab 12\CS250_Core_Relay_Starter" -B"D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cmake.exe --regenerate-during-build -S"D:\dsa practice\lab 12\lab12_Raylib_DSA" -B"D:\dsa practice\lab 12\lab12_Raylib_DSA\build""
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -156,7 +346,7 @@ build list_install_components: phony
 # Utility command for install
 
 build CMakeFiles/install.util: CUSTOM_COMMAND all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cmake.exe -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cmake.exe -P cmake_install.cmake"
   DESC = Install the project...
   pool = console
   restat = 1
@@ -168,7 +358,7 @@ build install: phony CMakeFiles/install.util
 # Utility command for install/local
 
 build CMakeFiles/install/local.util: CUSTOM_COMMAND all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake"
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -180,7 +370,7 @@ build install/local: phony CMakeFiles/install/local.util
 # Utility command for install/strip
 
 build CMakeFiles/install/strip.util: CUSTOM_COMMAND all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake"
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -189,7 +379,7 @@ build install/strip: phony CMakeFiles/install/strip.util
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# D:/dsa practice/lab 12/CS250_Core_Relay_Starter/CMakeLists.txt
+# D:/dsa practice/lab 12/lab12_Raylib_DSA/CMakeLists.txt
 # =============================================================================
 
 
@@ -197,7 +387,7 @@ build install/strip: phony CMakeFiles/install/strip.util
 # Utility command for package
 
 build raylib/CMakeFiles/package.util: CUSTOM_COMMAND raylib/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cpack.exe --config ./CPackConfig.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cpack.exe --config ./CPackConfig.cmake"
   DESC = Run CPack packaging tool...
   pool = console
   restat = 1
@@ -209,7 +399,7 @@ build raylib/package: phony raylib/CMakeFiles/package.util
 # Utility command for package_source
 
 build raylib/CMakeFiles/package_source.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cpack.exe --config ./CPackSourceConfig.cmake "D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/CPackSourceConfig.cmake""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cpack.exe --config ./CPackSourceConfig.cmake "D:/dsa practice/lab 12/lab12_Raylib_DSA/build/CPackSourceConfig.cmake""
   DESC = Run CPack packaging tool for source...
   pool = console
   restat = 1
@@ -218,10 +408,22 @@ build raylib/package_source: phony raylib/CMakeFiles/package_source.util
 
 
 #############################################
+# Utility command for test
+
+build raylib/CMakeFiles/test.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib" && C:\mingw64\bin\ctest.exe --force-new-ctest-process "
+  DESC = Running tests...
+  pool = console
+  restat = 1
+
+build raylib/test: phony raylib/CMakeFiles/test.util
+
+
+#############################################
 # Utility command for edit_cache
 
 build raylib/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib" && C:\mingw64\bin\cmake.exe -E echo "No interactive CMake dialog available.""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib" && C:\mingw64\bin\cmake.exe -E echo "No interactive CMake dialog available.""
   DESC = No interactive CMake dialog available...
   restat = 1
 
@@ -232,7 +434,7 @@ build raylib/edit_cache: phony raylib/CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build raylib/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib" && C:\mingw64\bin\cmake.exe --regenerate-during-build -S"D:\dsa practice\lab 12\CS250_Core_Relay_Starter" -B"D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib" && C:\mingw64\bin\cmake.exe --regenerate-during-build -S"D:\dsa practice\lab 12\lab12_Raylib_DSA" -B"D:\dsa practice\lab 12\lab12_Raylib_DSA\build""
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -250,7 +452,7 @@ build raylib/list_install_components: phony
 # Utility command for install
 
 build raylib/CMakeFiles/install.util: CUSTOM_COMMAND raylib/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib" && C:\mingw64\bin\cmake.exe -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib" && C:\mingw64\bin\cmake.exe -P cmake_install.cmake"
   DESC = Install the project...
   pool = console
   restat = 1
@@ -262,7 +464,7 @@ build raylib/install: phony raylib/CMakeFiles/install.util
 # Utility command for install/local
 
 build raylib/CMakeFiles/install/local.util: CUSTOM_COMMAND raylib/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake"
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -274,7 +476,7 @@ build raylib/install/local: phony raylib/CMakeFiles/install/local.util
 # Utility command for install/strip
 
 build raylib/CMakeFiles/install/strip.util: CUSTOM_COMMAND raylib/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake"
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -302,6 +504,8 @@ build raylib/raylib/CMakeFiles/raylib.dir/rcore.c.obj: C_COMPILER__raylib_unscan
   INCLUDES = -IC:/raylib/raylib/src -isystem C:/raylib/raylib/src/external/glfw/include
   OBJECT_DIR = raylib\raylib\CMakeFiles\raylib.dir
   OBJECT_FILE_DIR = raylib\raylib\CMakeFiles\raylib.dir
+  TARGET_COMPILE_PDB = raylib\raylib\CMakeFiles\raylib.dir\raylib.pdb
+  TARGET_PDB = raylib\raylib\libraylib.pdb
 
 build raylib/raylib/CMakeFiles/raylib.dir/rshapes.c.obj: C_COMPILER__raylib_unscanned_ C$:/raylib/raylib/src/rshapes.c || cmake_object_order_depends_target_raylib
   DEFINES = -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -D_CRT_SECURE_NO_WARNINGS
@@ -310,6 +514,8 @@ build raylib/raylib/CMakeFiles/raylib.dir/rshapes.c.obj: C_COMPILER__raylib_unsc
   INCLUDES = -IC:/raylib/raylib/src -isystem C:/raylib/raylib/src/external/glfw/include
   OBJECT_DIR = raylib\raylib\CMakeFiles\raylib.dir
   OBJECT_FILE_DIR = raylib\raylib\CMakeFiles\raylib.dir
+  TARGET_COMPILE_PDB = raylib\raylib\CMakeFiles\raylib.dir\raylib.pdb
+  TARGET_PDB = raylib\raylib\libraylib.pdb
 
 build raylib/raylib/CMakeFiles/raylib.dir/rtext.c.obj: C_COMPILER__raylib_unscanned_ C$:/raylib/raylib/src/rtext.c || cmake_object_order_depends_target_raylib
   DEFINES = -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -D_CRT_SECURE_NO_WARNINGS
@@ -318,6 +524,8 @@ build raylib/raylib/CMakeFiles/raylib.dir/rtext.c.obj: C_COMPILER__raylib_unscan
   INCLUDES = -IC:/raylib/raylib/src -isystem C:/raylib/raylib/src/external/glfw/include
   OBJECT_DIR = raylib\raylib\CMakeFiles\raylib.dir
   OBJECT_FILE_DIR = raylib\raylib\CMakeFiles\raylib.dir
+  TARGET_COMPILE_PDB = raylib\raylib\CMakeFiles\raylib.dir\raylib.pdb
+  TARGET_PDB = raylib\raylib\libraylib.pdb
 
 build raylib/raylib/CMakeFiles/raylib.dir/rtextures.c.obj: C_COMPILER__raylib_unscanned_ C$:/raylib/raylib/src/rtextures.c || cmake_object_order_depends_target_raylib
   DEFINES = -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -D_CRT_SECURE_NO_WARNINGS
@@ -326,6 +534,8 @@ build raylib/raylib/CMakeFiles/raylib.dir/rtextures.c.obj: C_COMPILER__raylib_un
   INCLUDES = -IC:/raylib/raylib/src -isystem C:/raylib/raylib/src/external/glfw/include
   OBJECT_DIR = raylib\raylib\CMakeFiles\raylib.dir
   OBJECT_FILE_DIR = raylib\raylib\CMakeFiles\raylib.dir
+  TARGET_COMPILE_PDB = raylib\raylib\CMakeFiles\raylib.dir\raylib.pdb
+  TARGET_PDB = raylib\raylib\libraylib.pdb
 
 build raylib/raylib/CMakeFiles/raylib.dir/raudio.c.obj: C_COMPILER__raylib_unscanned_ C$:/raylib/raylib/src/raudio.c || cmake_object_order_depends_target_raylib
   DEFINES = -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -D_CRT_SECURE_NO_WARNINGS
@@ -334,6 +544,8 @@ build raylib/raylib/CMakeFiles/raylib.dir/raudio.c.obj: C_COMPILER__raylib_unsca
   INCLUDES = -IC:/raylib/raylib/src -isystem C:/raylib/raylib/src/external/glfw/include
   OBJECT_DIR = raylib\raylib\CMakeFiles\raylib.dir
   OBJECT_FILE_DIR = raylib\raylib\CMakeFiles\raylib.dir
+  TARGET_COMPILE_PDB = raylib\raylib\CMakeFiles\raylib.dir\raylib.pdb
+  TARGET_PDB = raylib\raylib\libraylib.pdb
 
 build raylib/raylib/CMakeFiles/raylib.dir/rmodels.c.obj: C_COMPILER__raylib_unscanned_ C$:/raylib/raylib/src/rmodels.c || cmake_object_order_depends_target_raylib
   DEFINES = -DGRAPHICS_API_OPENGL_33 -DPLATFORM_DESKTOP -D_CRT_SECURE_NO_WARNINGS
@@ -342,6 +554,8 @@ build raylib/raylib/CMakeFiles/raylib.dir/rmodels.c.obj: C_COMPILER__raylib_unsc
   INCLUDES = -IC:/raylib/raylib/src -isystem C:/raylib/raylib/src/external/glfw/include
   OBJECT_DIR = raylib\raylib\CMakeFiles\raylib.dir
   OBJECT_FILE_DIR = raylib\raylib\CMakeFiles\raylib.dir
+  TARGET_COMPILE_PDB = raylib\raylib\CMakeFiles\raylib.dir\raylib.pdb
+  TARGET_PDB = raylib\raylib\libraylib.pdb
 
 
 # =============================================================================
@@ -356,15 +570,16 @@ build raylib/raylib/libraylib.a: C_STATIC_LIBRARY_LINKER__raylib_ raylib/raylib/
   OBJECT_DIR = raylib\raylib\CMakeFiles\raylib.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
+  TARGET_COMPILE_PDB = raylib\raylib\CMakeFiles\raylib.dir\raylib.pdb
   TARGET_FILE = raylib\raylib\libraylib.a
-  TARGET_PDB = raylib.a.dbg
+  TARGET_PDB = raylib\raylib\libraylib.pdb
 
 
 #############################################
 # Utility command for package
 
 build raylib/raylib/CMakeFiles/package.util: CUSTOM_COMMAND raylib/raylib/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cpack.exe --config ./CPackConfig.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cpack.exe --config ./CPackConfig.cmake"
   DESC = Run CPack packaging tool...
   pool = console
   restat = 1
@@ -376,7 +591,7 @@ build raylib/raylib/package: phony raylib/raylib/CMakeFiles/package.util
 # Utility command for package_source
 
 build raylib/raylib/CMakeFiles/package_source.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cpack.exe --config ./CPackSourceConfig.cmake "D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/CPackSourceConfig.cmake""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cpack.exe --config ./CPackSourceConfig.cmake "D:/dsa practice/lab 12/lab12_Raylib_DSA/build/CPackSourceConfig.cmake""
   DESC = Run CPack packaging tool for source...
   pool = console
   restat = 1
@@ -385,10 +600,22 @@ build raylib/raylib/package_source: phony raylib/raylib/CMakeFiles/package_sourc
 
 
 #############################################
+# Utility command for test
+
+build raylib/raylib/CMakeFiles/test.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib" && C:\mingw64\bin\ctest.exe --force-new-ctest-process "
+  DESC = Running tests...
+  pool = console
+  restat = 1
+
+build raylib/raylib/test: phony raylib/raylib/CMakeFiles/test.util
+
+
+#############################################
 # Utility command for edit_cache
 
 build raylib/raylib/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib" && C:\mingw64\bin\cmake.exe -E echo "No interactive CMake dialog available.""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib" && C:\mingw64\bin\cmake.exe -E echo "No interactive CMake dialog available.""
   DESC = No interactive CMake dialog available...
   restat = 1
 
@@ -399,7 +626,7 @@ build raylib/raylib/edit_cache: phony raylib/raylib/CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build raylib/raylib/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib" && C:\mingw64\bin\cmake.exe --regenerate-during-build -S"D:\dsa practice\lab 12\CS250_Core_Relay_Starter" -B"D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib" && C:\mingw64\bin\cmake.exe --regenerate-during-build -S"D:\dsa practice\lab 12\lab12_Raylib_DSA" -B"D:\dsa practice\lab 12\lab12_Raylib_DSA\build""
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -417,7 +644,7 @@ build raylib/raylib/list_install_components: phony
 # Utility command for install
 
 build raylib/raylib/CMakeFiles/install.util: CUSTOM_COMMAND raylib/raylib/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib" && C:\mingw64\bin\cmake.exe -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib" && C:\mingw64\bin\cmake.exe -P cmake_install.cmake"
   DESC = Install the project...
   pool = console
   restat = 1
@@ -429,7 +656,7 @@ build raylib/raylib/install: phony raylib/raylib/CMakeFiles/install.util
 # Utility command for install/local
 
 build raylib/raylib/CMakeFiles/install/local.util: CUSTOM_COMMAND raylib/raylib/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake"
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -441,7 +668,7 @@ build raylib/raylib/install/local: phony raylib/raylib/CMakeFiles/install/local.
 # Utility command for install/strip
 
 build raylib/raylib/CMakeFiles/install/strip.util: CUSTOM_COMMAND raylib/raylib/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake"
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -458,7 +685,7 @@ build raylib/raylib/install/strip: phony raylib/raylib/CMakeFiles/install/strip.
 # Utility command for package
 
 build raylib/raylib/external/glfw/CMakeFiles/package.util: CUSTOM_COMMAND raylib/raylib/external/glfw/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cpack.exe --config ./CPackConfig.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cpack.exe --config ./CPackConfig.cmake"
   DESC = Run CPack packaging tool...
   pool = console
   restat = 1
@@ -470,7 +697,7 @@ build raylib/raylib/external/glfw/package: phony raylib/raylib/external/glfw/CMa
 # Utility command for package_source
 
 build raylib/raylib/external/glfw/CMakeFiles/package_source.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cpack.exe --config ./CPackSourceConfig.cmake "D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/CPackSourceConfig.cmake""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cpack.exe --config ./CPackSourceConfig.cmake "D:/dsa practice/lab 12/lab12_Raylib_DSA/build/CPackSourceConfig.cmake""
   DESC = Run CPack packaging tool for source...
   pool = console
   restat = 1
@@ -479,10 +706,22 @@ build raylib/raylib/external/glfw/package_source: phony raylib/raylib/external/g
 
 
 #############################################
+# Utility command for test
+
+build raylib/raylib/external/glfw/CMakeFiles/test.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib\external\glfw" && C:\mingw64\bin\ctest.exe --force-new-ctest-process "
+  DESC = Running tests...
+  pool = console
+  restat = 1
+
+build raylib/raylib/external/glfw/test: phony raylib/raylib/external/glfw/CMakeFiles/test.util
+
+
+#############################################
 # Utility command for edit_cache
 
 build raylib/raylib/external/glfw/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib\external\glfw" && C:\mingw64\bin\cmake.exe -E echo "No interactive CMake dialog available.""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib\external\glfw" && C:\mingw64\bin\cmake.exe -E echo "No interactive CMake dialog available.""
   DESC = No interactive CMake dialog available...
   restat = 1
 
@@ -493,7 +732,7 @@ build raylib/raylib/external/glfw/edit_cache: phony raylib/raylib/external/glfw/
 # Utility command for rebuild_cache
 
 build raylib/raylib/external/glfw/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib\external\glfw" && C:\mingw64\bin\cmake.exe --regenerate-during-build -S"D:\dsa practice\lab 12\CS250_Core_Relay_Starter" -B"D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib\external\glfw" && C:\mingw64\bin\cmake.exe --regenerate-during-build -S"D:\dsa practice\lab 12\lab12_Raylib_DSA" -B"D:\dsa practice\lab 12\lab12_Raylib_DSA\build""
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -511,7 +750,7 @@ build raylib/raylib/external/glfw/list_install_components: phony
 # Utility command for install
 
 build raylib/raylib/external/glfw/CMakeFiles/install.util: CUSTOM_COMMAND raylib/raylib/external/glfw/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib\external\glfw" && C:\mingw64\bin\cmake.exe -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib\external\glfw" && C:\mingw64\bin\cmake.exe -P cmake_install.cmake"
   DESC = Install the project...
   pool = console
   restat = 1
@@ -523,7 +762,7 @@ build raylib/raylib/external/glfw/install: phony raylib/raylib/external/glfw/CMa
 # Utility command for install/local
 
 build raylib/raylib/external/glfw/CMakeFiles/install/local.util: CUSTOM_COMMAND raylib/raylib/external/glfw/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib\external\glfw" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib\external\glfw" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake"
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -535,7 +774,7 @@ build raylib/raylib/external/glfw/install/local: phony raylib/raylib/external/gl
 # Utility command for install/strip
 
 build raylib/raylib/external/glfw/CMakeFiles/install/strip.util: CUSTOM_COMMAND raylib/raylib/external/glfw/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib\external\glfw" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib\external\glfw" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake"
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -560,169 +799,211 @@ build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/context.c.obj: C_COMPI
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\context.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/init.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/init.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\init.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/input.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/input.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\input.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/monitor.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/monitor.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\monitor.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/platform.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/platform.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\platform.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/vulkan.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/vulkan.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\vulkan.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/window.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/window.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\window.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/egl_context.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/egl_context.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\egl_context.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/osmesa_context.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/osmesa_context.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\osmesa_context.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/null_init.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/null_init.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\null_init.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/null_monitor.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/null_monitor.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\null_monitor.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/null_window.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/null_window.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\null_window.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/null_joystick.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/null_joystick.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\null_joystick.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_module.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/win32_module.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\win32_module.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_time.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/win32_time.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\win32_time.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_thread.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/win32_thread.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\win32_thread.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_init.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/win32_init.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\win32_init.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_joystick.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/win32_joystick.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\win32_joystick.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_monitor.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/win32_monitor.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\win32_monitor.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/win32_window.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/win32_window.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\win32_window.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 build raylib/raylib/external/glfw/src/CMakeFiles/glfw.dir/wgl_context.c.obj: C_COMPILER__glfw_unscanned_ C$:/raylib/raylib/src/external/glfw/src/wgl_context.c || cmake_object_order_depends_target_glfw
   DEFINES = -DUNICODE -D_GLFW_WIN32 -D_UNICODE
   DEP_FILE = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\wgl_context.c.obj.d
   FLAGS = -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith  -std=c99 -Wall
-  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src"
+  INCLUDES = -IC:/raylib/raylib/src/external/glfw/include -IC:/raylib/raylib/src/external/glfw/src -I"D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src"
   OBJECT_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
   OBJECT_FILE_DIR = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir
+  TARGET_COMPILE_PDB = raylib\raylib\external\glfw\src\CMakeFiles\glfw.dir\
+  TARGET_PDB = ""
 
 
 
@@ -742,7 +1023,7 @@ build raylib/raylib/external/glfw/src/update_mappings: phony raylib/raylib/exter
 # Utility command for package
 
 build raylib/raylib/external/glfw/src/CMakeFiles/package.util: CUSTOM_COMMAND raylib/raylib/external/glfw/src/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cpack.exe --config ./CPackConfig.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cpack.exe --config ./CPackConfig.cmake"
   DESC = Run CPack packaging tool...
   pool = console
   restat = 1
@@ -754,7 +1035,7 @@ build raylib/raylib/external/glfw/src/package: phony raylib/raylib/external/glfw
 # Utility command for package_source
 
 build raylib/raylib/external/glfw/src/CMakeFiles/package_source.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build" && C:\mingw64\bin\cpack.exe --config ./CPackSourceConfig.cmake "D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/CPackSourceConfig.cmake""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cpack.exe --config ./CPackSourceConfig.cmake "D:/dsa practice/lab 12/lab12_Raylib_DSA/build/CPackSourceConfig.cmake""
   DESC = Run CPack packaging tool for source...
   pool = console
   restat = 1
@@ -763,10 +1044,22 @@ build raylib/raylib/external/glfw/src/package_source: phony raylib/raylib/extern
 
 
 #############################################
+# Utility command for test
+
+build raylib/raylib/external/glfw/src/CMakeFiles/test.util: CUSTOM_COMMAND
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib\external\glfw\src" && C:\mingw64\bin\ctest.exe --force-new-ctest-process "
+  DESC = Running tests...
+  pool = console
+  restat = 1
+
+build raylib/raylib/external/glfw/src/test: phony raylib/raylib/external/glfw/src/CMakeFiles/test.util
+
+
+#############################################
 # Utility command for edit_cache
 
 build raylib/raylib/external/glfw/src/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib\external\glfw\src" && C:\mingw64\bin\cmake.exe -E echo "No interactive CMake dialog available.""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib\external\glfw\src" && C:\mingw64\bin\cmake.exe -E echo "No interactive CMake dialog available.""
   DESC = No interactive CMake dialog available...
   restat = 1
 
@@ -777,7 +1070,7 @@ build raylib/raylib/external/glfw/src/edit_cache: phony raylib/raylib/external/g
 # Utility command for rebuild_cache
 
 build raylib/raylib/external/glfw/src/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib\external\glfw\src" && C:\mingw64\bin\cmake.exe --regenerate-during-build -S"D:\dsa practice\lab 12\CS250_Core_Relay_Starter" -B"D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib\external\glfw\src" && C:\mingw64\bin\cmake.exe --regenerate-during-build -S"D:\dsa practice\lab 12\lab12_Raylib_DSA" -B"D:\dsa practice\lab 12\lab12_Raylib_DSA\build""
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -795,7 +1088,7 @@ build raylib/raylib/external/glfw/src/list_install_components: phony
 # Utility command for install
 
 build raylib/raylib/external/glfw/src/CMakeFiles/install.util: CUSTOM_COMMAND raylib/raylib/external/glfw/src/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib\external\glfw\src" && C:\mingw64\bin\cmake.exe -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib\external\glfw\src" && C:\mingw64\bin\cmake.exe -P cmake_install.cmake"
   DESC = Install the project...
   pool = console
   restat = 1
@@ -807,7 +1100,7 @@ build raylib/raylib/external/glfw/src/install: phony raylib/raylib/external/glfw
 # Utility command for install/local
 
 build raylib/raylib/external/glfw/src/CMakeFiles/install/local.util: CUSTOM_COMMAND raylib/raylib/external/glfw/src/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib\external\glfw\src" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib\external\glfw\src" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake"
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -819,7 +1112,7 @@ build raylib/raylib/external/glfw/src/install/local: phony raylib/raylib/externa
 # Utility command for install/strip
 
 build raylib/raylib/external/glfw/src/CMakeFiles/install/strip.util: CUSTOM_COMMAND raylib/raylib/external/glfw/src/all
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\CS250_Core_Relay_Starter\build\raylib\raylib\external\glfw\src" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build\raylib\raylib\external\glfw\src" && C:\mingw64\bin\cmake.exe -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake"
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -839,11 +1132,19 @@ build raylib/raylib/external/glfw/src/CMakeFiles/update_mappings | ${cmake_ninja
 
 build core_relay: phony core_relay.exe
 
+build core_relay_console: phony core_relay_console.exe
+
+build core_relay_session_check: phony core_relay_session_check.exe
+
 build glfw: phony raylib/raylib/external/glfw/src/glfw
 
 build libraylib.a: phony raylib/raylib/libraylib.a
 
 build raylib: phony raylib/raylib/libraylib.a
+
+build relay_game: phony librelay_game.a
+
+build relay_session: phony librelay_session.a
 
 build relay_support: phony librelay_support.a
 
@@ -855,35 +1156,35 @@ build update_mappings: phony raylib/raylib/external/glfw/src/update_mappings
 # =============================================================================
 
 #############################################
-# Folder: D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build
+# Folder: D:/dsa practice/lab 12/lab12_Raylib_DSA/build
 
-build all: phony librelay_support.a core_relay.exe raylib/all
+build all: phony librelay_support.a librelay_game.a librelay_session.a core_relay_console.exe core_relay_session_check.exe core_relay.exe raylib/all
 
 # =============================================================================
 
 #############################################
-# Folder: D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib
+# Folder: D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib
 
 build raylib/all: phony raylib/raylib/all
 
 # =============================================================================
 
 #############################################
-# Folder: D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib
+# Folder: D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib
 
 build raylib/raylib/all: phony raylib/raylib/libraylib.a raylib/raylib/external/glfw/all
 
 # =============================================================================
 
 #############################################
-# Folder: D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw
+# Folder: D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw
 
 build raylib/raylib/external/glfw/all: phony raylib/raylib/external/glfw/src/all
 
 # =============================================================================
 
 #############################################
-# Folder: D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src
+# Folder: D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src
 
 build raylib/raylib/external/glfw/src/all: phony raylib/raylib/external/glfw/src/glfw
 
@@ -894,14 +1195,14 @@ build raylib/raylib/external/glfw/src/all: phony raylib/raylib/external/glfw/src
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja: RERUN_CMAKE | C$:/mingw64/share/cmake-3.30/Modules/BasicConfigVersion-SameMajorVersion.cmake.in C$:/mingw64/share/cmake-3.30/Modules/CMakeCInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCXXInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCommonLanguageInclude.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDependentOption.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeGenericSystem.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeInitializeConfigs.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeLanguageInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakePackageConfigHelpers.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakePushCheckState.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeRCInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeSystemSpecificInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeSystemSpecificInitialize.cmake C$:/mingw64/share/cmake-3.30/Modules/CPack.cmake C$:/mingw64/share/cmake-3.30/Modules/CPackComponent.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckCCompilerFlag.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckCSourceCompiles.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckIncludeFile.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckLibraryExists.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-C.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-CXX.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU.cmake C$:/mingw64/share/cmake-3.30/Modules/FindOpenGL.cmake C$:/mingw64/share/cmake-3.30/Modules/FindPackageHandleStandardArgs.cmake C$:/mingw64/share/cmake-3.30/Modules/FindPackageMessage.cmake C$:/mingw64/share/cmake-3.30/Modules/FindThreads.cmake C$:/mingw64/share/cmake-3.30/Modules/GNUInstallDirs.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CheckCompilerFlag.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CheckFlagCommonConfig.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CheckSourceCompiles.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-C.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-CXX.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-Initialize.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-windres.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/WindowsPaths.cmake C$:/mingw64/share/cmake-3.30/Modules/WriteBasicConfigVersionFile.cmake C$:/mingw64/share/cmake-3.30/Templates/CPackConfig.cmake.in C$:/raylib/raylib/CMakeLists.txt C$:/raylib/raylib/CMakeOptions.txt C$:/raylib/raylib/cmake/AddIfFlagCompiles.cmake C$:/raylib/raylib/cmake/CompileDefinitions.cmake C$:/raylib/raylib/cmake/CompilerFlags.cmake C$:/raylib/raylib/cmake/EnumOption.cmake C$:/raylib/raylib/cmake/GlfwImport.cmake C$:/raylib/raylib/cmake/InstallConfigurations.cmake C$:/raylib/raylib/cmake/JoinPaths.cmake C$:/raylib/raylib/cmake/LibraryConfigurations.cmake C$:/raylib/raylib/cmake/LibraryPathToLinkerFlags.cmake C$:/raylib/raylib/cmake/PackConfigurations.cmake C$:/raylib/raylib/cmake/ParseConfigHeader.cmake C$:/raylib/raylib/cmake/PopulateConfigVariablesLocally.cmake C$:/raylib/raylib/cmake/raylib-config-version.cmake C$:/raylib/raylib/cmake/raylib-config.cmake C$:/raylib/raylib/raylib.pc.in C$:/raylib/raylib/src/CMakeLists.txt C$:/raylib/raylib/src/external/glfw/CMakeLists.txt C$:/raylib/raylib/src/external/glfw/CMake/glfw3.pc.in C$:/raylib/raylib/src/external/glfw/CMake/glfw3Config.cmake.in C$:/raylib/raylib/src/external/glfw/src/CMakeLists.txt CMakeCache.txt CMakeFiles/3.30.4/CMakeCCompiler.cmake CMakeFiles/3.30.4/CMakeCXXCompiler.cmake CMakeFiles/3.30.4/CMakeRCCompiler.cmake CMakeFiles/3.30.4/CMakeSystem.cmake D$:/dsa$ practice/lab$ 12/CS250_Core_Relay_Starter/CMakeLists.txt
+build build.ninja: RERUN_CMAKE | C$:/mingw64/share/cmake-3.30/Modules/BasicConfigVersion-SameMajorVersion.cmake.in C$:/mingw64/share/cmake-3.30/Modules/CMakeCCompiler.cmake.in C$:/mingw64/share/cmake-3.30/Modules/CMakeCCompilerABI.c C$:/mingw64/share/cmake-3.30/Modules/CMakeCInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCXXCompiler.cmake.in C$:/mingw64/share/cmake-3.30/Modules/CMakeCXXCompilerABI.cpp C$:/mingw64/share/cmake-3.30/Modules/CMakeCXXInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCommonLanguageInclude.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCompilerIdDetection.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDependentOption.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineCCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineCXXCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineCompilerABI.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineCompilerId.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineCompilerSupport.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineRCCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineSystem.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeFindBinUtils.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeGenericSystem.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeInitializeConfigs.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeLanguageInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeNinjaFindMake.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakePackageConfigHelpers.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeParseImplicitIncludeInfo.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeParseImplicitLinkInfo.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeParseLibraryArchitecture.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakePushCheckState.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeRCCompiler.cmake.in C$:/mingw64/share/cmake-3.30/Modules/CMakeRCInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeSystem.cmake.in C$:/mingw64/share/cmake-3.30/Modules/CMakeSystemSpecificInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeSystemSpecificInitialize.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeTestCCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeTestCXXCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeTestCompilerCommon.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeTestRCCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CPack.cmake C$:/mingw64/share/cmake-3.30/Modules/CPackComponent.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckCCompilerFlag.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckCSourceCompiles.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckIncludeFile.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckLibraryExists.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-C.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-CXX.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-FindBinUtils.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/HP-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/IBMClang-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/LCC-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/TI-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/XL-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/FindOpenGL.cmake C$:/mingw64/share/cmake-3.30/Modules/FindPackageHandleStandardArgs.cmake C$:/mingw64/share/cmake-3.30/Modules/FindPackageMessage.cmake C$:/mingw64/share/cmake-3.30/Modules/FindThreads.cmake C$:/mingw64/share/cmake-3.30/Modules/GNUInstallDirs.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CMakeDetermineLinkerId.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CheckCompilerFlag.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CheckFlagCommonConfig.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CheckSourceCompiles.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/FeatureTesting.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-Determine-CXX.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-C.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-CXX.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-Initialize.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-windres.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/WindowsPaths.cmake C$:/mingw64/share/cmake-3.30/Modules/WriteBasicConfigVersionFile.cmake C$:/mingw64/share/cmake-3.30/Templates/CPackConfig.cmake.in C$:/raylib/raylib/CMakeLists.txt C$:/raylib/raylib/CMakeOptions.txt C$:/raylib/raylib/cmake/AddIfFlagCompiles.cmake C$:/raylib/raylib/cmake/CompileDefinitions.cmake C$:/raylib/raylib/cmake/CompilerFlags.cmake C$:/raylib/raylib/cmake/EnumOption.cmake C$:/raylib/raylib/cmake/GlfwImport.cmake C$:/raylib/raylib/cmake/InstallConfigurations.cmake C$:/raylib/raylib/cmake/JoinPaths.cmake C$:/raylib/raylib/cmake/LibraryConfigurations.cmake C$:/raylib/raylib/cmake/LibraryPathToLinkerFlags.cmake C$:/raylib/raylib/cmake/PackConfigurations.cmake C$:/raylib/raylib/cmake/ParseConfigHeader.cmake C$:/raylib/raylib/cmake/PopulateConfigVariablesLocally.cmake C$:/raylib/raylib/cmake/raylib-config-version.cmake C$:/raylib/raylib/cmake/raylib-config.cmake C$:/raylib/raylib/raylib.pc.in C$:/raylib/raylib/src/CMakeLists.txt C$:/raylib/raylib/src/external/glfw/CMakeLists.txt C$:/raylib/raylib/src/external/glfw/CMake/glfw3.pc.in C$:/raylib/raylib/src/external/glfw/CMake/glfw3Config.cmake.in C$:/raylib/raylib/src/external/glfw/src/CMakeLists.txt CMakeCache.txt CMakeFiles/3.30.4/CMakeCCompiler.cmake CMakeFiles/3.30.4/CMakeCXXCompiler.cmake CMakeFiles/3.30.4/CMakeRCCompiler.cmake CMakeFiles/3.30.4/CMakeSystem.cmake D$:/dsa$ practice/lab$ 12/lab12_Raylib_DSA/CMakeLists.txt
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build C$:/mingw64/share/cmake-3.30/Modules/BasicConfigVersion-SameMajorVersion.cmake.in C$:/mingw64/share/cmake-3.30/Modules/CMakeCInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCXXInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCommonLanguageInclude.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDependentOption.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeGenericSystem.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeInitializeConfigs.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeLanguageInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakePackageConfigHelpers.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakePushCheckState.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeRCInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeSystemSpecificInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeSystemSpecificInitialize.cmake C$:/mingw64/share/cmake-3.30/Modules/CPack.cmake C$:/mingw64/share/cmake-3.30/Modules/CPackComponent.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckCCompilerFlag.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckCSourceCompiles.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckIncludeFile.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckLibraryExists.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-C.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-CXX.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU.cmake C$:/mingw64/share/cmake-3.30/Modules/FindOpenGL.cmake C$:/mingw64/share/cmake-3.30/Modules/FindPackageHandleStandardArgs.cmake C$:/mingw64/share/cmake-3.30/Modules/FindPackageMessage.cmake C$:/mingw64/share/cmake-3.30/Modules/FindThreads.cmake C$:/mingw64/share/cmake-3.30/Modules/GNUInstallDirs.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CheckCompilerFlag.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CheckFlagCommonConfig.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CheckSourceCompiles.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-C.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-CXX.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-Initialize.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-windres.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/WindowsPaths.cmake C$:/mingw64/share/cmake-3.30/Modules/WriteBasicConfigVersionFile.cmake C$:/mingw64/share/cmake-3.30/Templates/CPackConfig.cmake.in C$:/raylib/raylib/CMakeLists.txt C$:/raylib/raylib/CMakeOptions.txt C$:/raylib/raylib/cmake/AddIfFlagCompiles.cmake C$:/raylib/raylib/cmake/CompileDefinitions.cmake C$:/raylib/raylib/cmake/CompilerFlags.cmake C$:/raylib/raylib/cmake/EnumOption.cmake C$:/raylib/raylib/cmake/GlfwImport.cmake C$:/raylib/raylib/cmake/InstallConfigurations.cmake C$:/raylib/raylib/cmake/JoinPaths.cmake C$:/raylib/raylib/cmake/LibraryConfigurations.cmake C$:/raylib/raylib/cmake/LibraryPathToLinkerFlags.cmake C$:/raylib/raylib/cmake/PackConfigurations.cmake C$:/raylib/raylib/cmake/ParseConfigHeader.cmake C$:/raylib/raylib/cmake/PopulateConfigVariablesLocally.cmake C$:/raylib/raylib/cmake/raylib-config-version.cmake C$:/raylib/raylib/cmake/raylib-config.cmake C$:/raylib/raylib/raylib.pc.in C$:/raylib/raylib/src/CMakeLists.txt C$:/raylib/raylib/src/external/glfw/CMakeLists.txt C$:/raylib/raylib/src/external/glfw/CMake/glfw3.pc.in C$:/raylib/raylib/src/external/glfw/CMake/glfw3Config.cmake.in C$:/raylib/raylib/src/external/glfw/src/CMakeLists.txt CMakeCache.txt CMakeFiles/3.30.4/CMakeCCompiler.cmake CMakeFiles/3.30.4/CMakeCXXCompiler.cmake CMakeFiles/3.30.4/CMakeRCCompiler.cmake CMakeFiles/3.30.4/CMakeSystem.cmake D$:/dsa$ practice/lab$ 12/CS250_Core_Relay_Starter/CMakeLists.txt: phony
+build C$:/mingw64/share/cmake-3.30/Modules/BasicConfigVersion-SameMajorVersion.cmake.in C$:/mingw64/share/cmake-3.30/Modules/CMakeCCompiler.cmake.in C$:/mingw64/share/cmake-3.30/Modules/CMakeCCompilerABI.c C$:/mingw64/share/cmake-3.30/Modules/CMakeCInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCXXCompiler.cmake.in C$:/mingw64/share/cmake-3.30/Modules/CMakeCXXCompilerABI.cpp C$:/mingw64/share/cmake-3.30/Modules/CMakeCXXInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCommonLanguageInclude.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeCompilerIdDetection.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDependentOption.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineCCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineCXXCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineCompilerABI.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineCompilerId.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineCompilerSupport.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineRCCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeDetermineSystem.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeFindBinUtils.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeGenericSystem.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeInitializeConfigs.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeLanguageInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeNinjaFindMake.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakePackageConfigHelpers.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeParseImplicitIncludeInfo.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeParseImplicitLinkInfo.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeParseLibraryArchitecture.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakePushCheckState.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeRCCompiler.cmake.in C$:/mingw64/share/cmake-3.30/Modules/CMakeRCInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeSystem.cmake.in C$:/mingw64/share/cmake-3.30/Modules/CMakeSystemSpecificInformation.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeSystemSpecificInitialize.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeTestCCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeTestCXXCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeTestCompilerCommon.cmake C$:/mingw64/share/cmake-3.30/Modules/CMakeTestRCCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/CPack.cmake C$:/mingw64/share/cmake-3.30/Modules/CPackComponent.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckCCompilerFlag.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckCSourceCompiles.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckIncludeFile.cmake C$:/mingw64/share/cmake-3.30/Modules/CheckLibraryExists.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/ADSP-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/ARMCC-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/ARMClang-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/AppleClang-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Borland-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Bruce-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Clang-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Clang-DetermineCompilerInternal.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Compaq-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Cray-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/CrayClang-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Embarcadero-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Fujitsu-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GHS-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-C.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-CXX.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU-FindBinUtils.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/GNU.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/HP-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/HP-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/IAR-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/IBMClang-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Intel-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/LCC-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/MSVC-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/NVHPC-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/NVIDIA-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/OrangeC-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/PGI-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/PathScale-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/SCO-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/SDCC-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/SunPro-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/TI-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/TIClang-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Tasking-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/Watcom-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/XL-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/XL-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/XLClang-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/zOS-C-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake C$:/mingw64/share/cmake-3.30/Modules/FindOpenGL.cmake C$:/mingw64/share/cmake-3.30/Modules/FindPackageHandleStandardArgs.cmake C$:/mingw64/share/cmake-3.30/Modules/FindPackageMessage.cmake C$:/mingw64/share/cmake-3.30/Modules/FindThreads.cmake C$:/mingw64/share/cmake-3.30/Modules/GNUInstallDirs.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CMakeDetermineLinkerId.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CheckCompilerFlag.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CheckFlagCommonConfig.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/CheckSourceCompiles.cmake C$:/mingw64/share/cmake-3.30/Modules/Internal/FeatureTesting.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-Determine-CXX.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-C.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU-CXX.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-GNU.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-Initialize.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows-windres.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/Windows.cmake C$:/mingw64/share/cmake-3.30/Modules/Platform/WindowsPaths.cmake C$:/mingw64/share/cmake-3.30/Modules/WriteBasicConfigVersionFile.cmake C$:/mingw64/share/cmake-3.30/Templates/CPackConfig.cmake.in C$:/raylib/raylib/CMakeLists.txt C$:/raylib/raylib/CMakeOptions.txt C$:/raylib/raylib/cmake/AddIfFlagCompiles.cmake C$:/raylib/raylib/cmake/CompileDefinitions.cmake C$:/raylib/raylib/cmake/CompilerFlags.cmake C$:/raylib/raylib/cmake/EnumOption.cmake C$:/raylib/raylib/cmake/GlfwImport.cmake C$:/raylib/raylib/cmake/InstallConfigurations.cmake C$:/raylib/raylib/cmake/JoinPaths.cmake C$:/raylib/raylib/cmake/LibraryConfigurations.cmake C$:/raylib/raylib/cmake/LibraryPathToLinkerFlags.cmake C$:/raylib/raylib/cmake/PackConfigurations.cmake C$:/raylib/raylib/cmake/ParseConfigHeader.cmake C$:/raylib/raylib/cmake/PopulateConfigVariablesLocally.cmake C$:/raylib/raylib/cmake/raylib-config-version.cmake C$:/raylib/raylib/cmake/raylib-config.cmake C$:/raylib/raylib/raylib.pc.in C$:/raylib/raylib/src/CMakeLists.txt C$:/raylib/raylib/src/external/glfw/CMakeLists.txt C$:/raylib/raylib/src/external/glfw/CMake/glfw3.pc.in C$:/raylib/raylib/src/external/glfw/CMake/glfw3Config.cmake.in C$:/raylib/raylib/src/external/glfw/src/CMakeLists.txt CMakeCache.txt CMakeFiles/3.30.4/CMakeCCompiler.cmake CMakeFiles/3.30.4/CMakeCXXCompiler.cmake CMakeFiles/3.30.4/CMakeRCCompiler.cmake CMakeFiles/3.30.4/CMakeSystem.cmake D$:/dsa$ practice/lab$ 12/lab12_Raylib_DSA/CMakeLists.txt: phony
 
 
 #############################################

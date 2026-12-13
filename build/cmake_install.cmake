@@ -1,4 +1,4 @@
-# Install script for directory: D:/dsa practice/lab 12/CS250_Core_Relay_Starter
+# Install script for directory: D:/dsa practice/lab 12/lab12_Raylib_DSA
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -39,7 +39,7 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/cmake_install.cmake")
+  include("D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/cmake_install.cmake")
 endif()
 
 if(CMAKE_INSTALL_COMPONENT)
@@ -57,6 +57,6 @@ endif()
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-  file(WRITE "D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/${CMAKE_INSTALL_MANIFEST}"
+  file(WRITE "D:/dsa practice/lab 12/lab12_Raylib_DSA/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

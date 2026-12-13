@@ -39,6 +39,6 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("D:/dsa practice/lab 12/CS250_Core_Relay_Starter/build/raylib/raylib/external/glfw/src/cmake_install.cmake")
+  include("D:/dsa practice/lab 12/lab12_Raylib_DSA/build/raylib/raylib/external/glfw/src/cmake_install.cmake")
 endif()
 
