@@ -52,6 +52,31 @@ void drawHeader(const GameSession& s) {
     text(fit(s.mapName(), 610, 16), 34, 94, 16, kViolet);
 }
 
+// label shown in a tile's top-left corner, or nullptr
+const char* tileTag(const GameSession& s, Cell cell) {
+    const Level& lv = s.level();
+    if (lv.terrain[cell.row][cell.col] == '#') return nullptr;
+    if (cell == lv.gate) return s.sim().gateOpen() ? "OPEN" : "GATE";
+    if (cell == lv.cartParking) return "PARK";
+    if (cell == lv.exit) return "EXIT";
+    if (cell == lv.switchTile) return "SWITCH";
+    if (cell == lv.plate) return "PLATE";
+    return nullptr;
+}
+
+// drawn after the robots so a sprite never hides a label
+void drawTags(const GameSession& s, float T, int fs) {
+    const Level& lv = s.level();
+    for (int r = 0; r < rowsOf(lv); ++r) {
+        for (int c = 0; c < colsOf(lv); ++c) {
+            const char* tag = tileTag(s, Cell{r, c});
+            if (!tag) continue;
+            Rectangle tr = tileRect(lv, Cell{r, c});
+            text(tag, tr.x + 9, tr.y + 13, fs == 20 ? 16 : 10, kDark, true);
+        }
+    }
+}
+
 void drawTiles(const GameSession& s, float T, int fs) {
     const Level& lv = s.level();
     const Simulation& sim = s.sim();
@@ -62,23 +87,17 @@ void drawTiles(const GameSession& s, float T, int fs) {
             Rectangle in{tr.x + 1, tr.y + 1, T - 2, T - 2};
             const bool wall = lv.terrain[r][c] == '#';
             Color fill = kWhite;
-            const char* tag = nullptr;
             if (!wall) {
-                if (cell == lv.plate) { fill = kYellow; tag = "PLATE"; }
-                if (cell == lv.switchTile) { fill = kPink; tag = "SWITCH"; }
-                if (cell == lv.exit) { fill = kMint; tag = "EXIT"; }
-                if (cell == lv.cartParking) tag = "PARK";
-                if (cell == lv.gate) {
-                    fill = sim.gateOpen() ? kMint : kPink;
-                    tag = sim.gateOpen() ? "OPEN" : "GATE";
-                }
+                if (cell == lv.plate) fill = kYellow;
+                if (cell == lv.switchTile) fill = kPink;
+                if (cell == lv.exit) fill = kMint;
+                if (cell == lv.gate) fill = sim.gateOpen() ? kMint : kPink;
             }
             if (wall) wallTile(in);
             else floorTile(in, fill);
             if (!wall && cell == lv.gate && !sim.gateOpen()) {
                 for (int k = 1; k < 4; ++k) box({tr.x + T * k / 4 - 6, tr.y + 32, 12, T - 52}, kRed, 6);   // bars
             }
-            if (tag) text(tag, tr.x + 9, tr.y + 13, fs == 20 ? 16 : 10, kDark, true);
             text(cellName(cell), tr.x + 9, tr.y + T - 22, 10, wall ? kWhite : kGray, true);
         }
     }
@@ -133,7 +152,8 @@ void drawCart(const GameSession& s, float T, int fs) {
 void drawRobots(const GameSession& s, float T) {
     for (int a = 0; a < actorCount; ++a) {
         Rectangle tr = tileRect(s.level(), s.sim().position(a));
-        robotIcon(tr.x + T / 2, tr.y + T * 0.59f, T * (T >= 100 ? 0.6f : 0.5f), a, s.selected() == a);   // room for the label
+        const float cy = tr.y + T * (hasSprite(a) ? 0.5f : 0.59f);   // drawn robots sit lower: room for the antenna
+        robotIcon(tr.x + T / 2, cy, T * (T >= 100 ? 0.6f : 0.5f), a, s.selected() == a);
         if (a == Runner && s.sim().carryingCore()) {
             DrawCircleV({tr.x + T * 0.8f, tr.y + T * 0.2f}, T * 0.13f, kDark);
             DrawCircleV({tr.x + T * 0.8f, tr.y + T * 0.2f}, T * 0.1f, kYellow);
@@ -181,6 +201,7 @@ void drawBoard(const GameSession& s, const UiState& ui) {
     drawCore(s, T, fs);
     drawCart(s, T, fs);
     drawRobots(s, T);
+    drawTags(s, T, fs);
     drawProblems(s, ui);
     drawResultPopup(s);
 }

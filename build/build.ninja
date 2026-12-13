@@ -269,7 +269,7 @@ build CMakeFiles/core_relay.dir/src/gui/input.cpp.obj: CXX_COMPILER__core_relay_
 build core_relay.exe: CXX_EXECUTABLE_LINKER__core_relay_ CMakeFiles/core_relay.dir/src/main.cpp.obj CMakeFiles/core_relay.dir/src/gui/widgets.cpp.obj CMakeFiles/core_relay.dir/src/gui/board_view.cpp.obj CMakeFiles/core_relay.dir/src/gui/panels.cpp.obj CMakeFiles/core_relay.dir/src/gui/input.cpp.obj | librelay_session.a raylib/raylib/libraylib.a librelay_game.a librelay_support.a || librelay_game.a librelay_session.a librelay_support.a raylib/raylib/external/glfw/src/glfw raylib/raylib/libraylib.a
   LINK_LIBRARIES = librelay_session.a  raylib/raylib/libraylib.a  librelay_game.a  librelay_support.a  -lopengl32  -lglu32  -lwinmm  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\core_relay.dir
-  POST_BUILD = cd .
+  POST_BUILD = C:\WINDOWS\system32\cmd.exe /C "cd /D "D:\dsa practice\lab 12\lab12_Raylib_DSA\build" && C:\mingw64\bin\cmake.exe -E copy_directory "D:/dsa practice/lab 12/lab12_Raylib_DSA/assets" "D:/dsa practice/lab 12/lab12_Raylib_DSA/build/assets""
   PRE_LINK = cd .
   TARGET_COMPILE_PDB = CMakeFiles\core_relay.dir\
   TARGET_FILE = core_relay.exe

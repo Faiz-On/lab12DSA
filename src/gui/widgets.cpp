@@ -8,6 +8,23 @@ namespace gui {
 
 namespace {
 Font gFont, gBold;   // regular and bold UI fonts
+Texture2D gSprites[2];   // Engineer, Scout (same order as the actor ids)
+
+// Load a character sprite from the assets folder next to the exe (or the working directory).
+Texture2D loadSprite(const char* file) {
+    std::string path = std::string(GetApplicationDirectory()) + "assets/" + file;
+    if (!FileExists(path.c_str())) path = std::string("assets/") + file;
+    if (!FileExists(path.c_str())) return Texture2D{};
+    Image img = LoadImage(path.c_str());
+    if (!img.data) return Texture2D{};
+    ImageAlphaCrop(&img, 0.1f);                                          // trim the empty margins
+    ImageResize(&img, std::max(1, img.width * 256 / img.height), 256);   // the originals are huge
+    Texture2D t = LoadTextureFromImage(img);
+    UnloadImage(img);
+    GenTextureMipmaps(&t);
+    SetTextureFilter(t, TEXTURE_FILTER_TRILINEAR);
+    return t;
+}
 
 // Load a Windows font; fall back to raylib's built-in one if it is missing.
 Font loadFont(const char* path) {
@@ -28,6 +45,19 @@ void unloadFonts() {
     UnloadFont(gFont);
     UnloadFont(gBold);
 }
+
+void loadSprites() {
+    gSprites[0] = loadSprite("engineer.png");
+    gSprites[1] = loadSprite("scout.png");
+}
+
+void unloadSprites() {
+    for (Texture2D& t : gSprites) {
+        if (t.id) UnloadTexture(t);
+    }
+}
+
+bool hasSprite(int actor) { return actor < 2 && gSprites[actor].id; }
 
 // ---------------------------------------------------------------- text
 float textWidth(const std::string& s, int size, bool bold) {
@@ -104,6 +134,16 @@ bool button(Rectangle r, const char* label, bool enabled, bool active) {
 // ---------------------------------------------------------------- game pieces
 // a small robot avatar, like a desktop profile picture
 void robotIcon(float cx, float cy, float size, int actor, bool selected) {
+    if (hasSprite(actor)) {
+        const Texture2D& t = gSprites[actor];
+        const float h = size * 1.25f;
+        const float w = h * t.width / t.height;
+        Rectangle dst{cx - w / 2, cy - h / 2, w, h};
+        if (selected) rounded({dst.x - 6, dst.y - 4, w + 12, h + 8}, size * 0.3f, kYellow);
+        DrawEllipse(static_cast<int>(cx), static_cast<int>(dst.y + h - 2), w * 0.45f, h * 0.06f, kActor[actor]);   // route colour
+        DrawTexturePro(t, {0, 0, static_cast<float>(t.width), static_cast<float>(t.height)}, dst, {0, 0}, 0, WHITE);
+        return;
+    }
     Rectangle body{cx - size / 2, cy - size / 2, size, size};
     if (selected) rounded({body.x - 6, body.y - 6, size + 12, size + 12}, size * 0.3f, kYellow);
     DrawRectangleRec({cx - 2, body.y - size * 0.12f, 4, size * 0.14f}, kDark);          // antenna

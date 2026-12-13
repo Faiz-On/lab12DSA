@@ -49,4 +49,8 @@ if(RELAY_BUILD_WINDOW)
         src/gui/input.cpp)
     target_include_directories(core_relay PRIVATE src)
     target_link_libraries(core_relay PRIVATE relay_session raylib)
+    # character sprites are loaded from assets/ next to the executable
+    add_custom_command(TARGET core_relay POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets" "$<TARGET_FILE_DIR:core_relay>/assets")
 endif()

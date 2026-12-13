@@ -9,6 +9,9 @@ namespace gui {
 
 void loadFonts();
 void unloadFonts();
+void loadSprites();     // call after InitWindow
+void unloadSprites();
+bool hasSprite(int actor);
 
 float textWidth(const std::string& s, int size, bool bold = false);
 void text(const std::string& s, float x, float y, int size, Color c, bool bold = false);

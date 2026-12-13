@@ -14,6 +14,7 @@ int main() {
     InitWindow(gui::kWinW, gui::kWinH, "Core Relay");
     SetTargetFPS(60);
     gui::loadFonts();
+    gui::loadSprites();
 
     relay::GameSession session;
     gui::UiState ui;
@@ -55,6 +56,7 @@ int main() {
         EndDrawing();
     }
 
+    gui::unloadSprites();
     gui::unloadFonts();
     CloseWindow();
     return 0;
